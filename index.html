@@ -1,1 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gungu Secondary School Result</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f0f4f8;
+      color: #1e293b;
+    }
+
+    header {
+      background-color: #0d47a1;
+      color: #ffffff;
+      text-align: center;
+      padding: 30px 15px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    header h1 {
+      margin: 5px 0;
+      font-size: 27px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      margin: 5px 0 0;
+      font-size: 14px;
+      color: #bbdefb;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 0 15px;
+    }
+
+    .search-box {
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+
+    .search-box h2 {
+      margin-top: 0;
+      font-size: 20px;
+      color: #0d47a1;
+    }
+
+    .form-group {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 15px;
+    }
+
+    input[type="text"] {
+      padding: 12px 15px;
+      font-size: 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      width: 280px;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: #0d47a1;
+    }
+
+    button {
+      padding: 12px 22px;
+      font-size: 16px;
+      background-color: #0d47a1;
+      color: #ffffff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #1565c0;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: #64748b;
+      margin-top: 12px;
+    }
+
+    .error-msg {
+      color: #dc2626;
+      font-weight: bold;
+      margin-top: 15px;
+      display: none;
+    }
+
+    .result-card {
+      background: #ffffff;
+      margin-top: 25px;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      display: none;
+    }
+
+    .student-info {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+    }
+
+    .student-info div p {
+      margin: 5px 0;
+      font-size: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 12px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #0d47a1;
+      color: #ffffff;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    .summary {
+      background-color: #e3f2fd;
+      padding: 15px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-weight: bold;
+      color: #0d47a1;
+    }
+
+    .print-btn {
+      margin-top: 20px;
+      background-color: #16a34a;
+    }
+
+    .print-btn:hover {
+      background-color: #15803d;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      color: #64748b;
+      margin-top: 40px;
+    }
+
+    @media print {
+      .search-box, .print-btn, footer {
+        display: none;
+      }
+      body {
+        background: #ffffff;
+      }
+      .result-card {
+        box-shadow: none;
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Gungu Secondary School</h1>
+    <p>Student Examination Result Management System</p>
+  </header>
+
+  <div class="container">
+    <div class="search-box">
+      <h2>Check Examination Results</h2>
+      <p>Enter your Examination Number below to view your results.</p>
+      <div class="form-group">
+        <input type="text" id="examInput" placeholder="e.g. S1234/0001">
+        <button onclick="searchResult()">View Result</button>
+      </div>
+      <p class="hint">Sample numbers to test: <strong>S1234/0001</strong>, <strong>S1234/0002</strong>, <strong>S1234/0003</strong></p>
+      <p class="error-msg" id="errorMsg">Student result not found. Please check the Examination Number and try again.</p>
+    </div>
+
+    <div class="result-card" id="resultCard">
+      <div class="student-info">
+        <div>
+          <p><strong>Student Name:</strong> <span id="stName"></span></p>
+          <p><strong>Exam Number:</strong> <span id="stNumber"></span></p>
+        </div>
+        <div>
+          <p><strong>Class / Form:</strong> <span id="stClass"></span></p>
+          <p><strong>Term / Year:</strong> Terminal Exam - 2026</p>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Marks (%)</th>
+            <th>Grade</th>
+            <th>Remarks</th>
+          </tr>
+        </thead>
+        <tbody id="marksBody">
+          <!-- Results will be inserted here -->
+        </tbody>
+      </table>
+
+      <div class="summary">
+        <span>Total Marks: <span id="totalMarks"></span></span>
+        <span>Average: <span id="avgMarks"></span>%</span>
+        <span>Division / Status: <span id="division"></span></span>
+      </div>
+
+      <button class="print-btn" onclick="window.print()">Print Result Slip</button>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Gungu Secondary School. All Rights Reserved.
+  </footer>
+
+  <script>
+    // Sample student database (Unaweza kuongeza wanafunzi wengine hapa)
+    const studentsData = {
+      "S1234/0001": {
+        name: "Amina Juma Hassan",
+        studentClass: "Form IV - A",
+        subjects: [
+          { name: "Civics", marks: 78 },
+          { name: "History", marks: 82 },
+          { name: "Geography", marks: 74 },
+          { name: "Kiswahili", marks: 88 },
+          { name: "English Language", marks: 76 },
+          { name: "Biology", marks: 69 },
+          { name: "Basic Mathematics", marks: 65 }
+        ]
+      },
+      "S1234/0002": {
+        name: "Baraka Joseph Mwamba",
+        studentClass: "Form IV - B",
+        subjects: [
+          { name: "Civics", marks: 55 },
+          { name: "History", marks: 61 },
+          { name: "Geography", marks: 58 },
+          { name: "Kiswahili", marks: 72 },
+          { name: "English Language", marks: 60 },
+          { name: "Biology", marks: 48 },
+          { name: "Basic Mathematics", marks: 42 }
+        ]
+      },
+      "S1234/0003": {
+        name: "Neema Peter Kileo",
+        studentClass: "Form II - A",
+        subjects: [
+          { name: "Civics", marks: 85 },
+          { name: "History", marks: 80 },
+          { name: "Geography", marks: 89 },
+          { name: "Kiswahili", marks: 91 },
+          { name: "English Language", marks: 84 },
+          { name: "Physics", marks: 77 },
+          { name: "Chemistry", marks: 81 },
+          { name: "Biology", marks: 86 },
+          { name: "Basic Mathematics", marks: 79 }
+        ]
+      }
+    };
+
+    function getGrade(marks) {
+      if (marks >= 75) return { grade: "A", remark: "Excellent" };
+      if (marks >= 65) return { grade: "B", remark: "Very Good" };
+      if (marks >= 45) return { grade: "C", remark: "Good" };
+      if (marks >= 30) return { grade: "D", remark: "Satisfactory" };
+      return { grade: "F", remark: "Fail" };
+    }
+
+    function searchResult() {
+      const input = document.getElementById("examInput").value.trim().toUpperCase();
+      const resultCard = document.getElementById("resultCard");
+      const errorMsg = document.getElementById("errorMsg");
+      const marksBody = document.getElementById("marksBody");
+
+      if (!studentsData[input]) {
+        resultCard.style.display = "none";
+        errorMsg.style.display = "block";
+        return;
+      }
+
+      errorMsg.style.display = "none";
+      const student = studentsData[input];
+
+      document.getElementById("stName").textContent = student.name;
+      document.getElementById("stNumber").textContent = input;
+      document.getElementById("stClass").textContent = student.studentClass;
+
+      marksBody.innerHTML = "";
+      let total = 0;
+
+      student.subjects.forEach(sub => {
+        total += sub.marks;
+        const info = getGrade(sub.marks);
+        const row = `
+          <tr>
+            <td>${sub.name}</td>
+            <td>${sub.marks}</td>
+            <td><strong>${info.grade}</strong></td>
+            <td>${info.remark}</td>
+          </tr>
+        `;
+        marksBody.innerHTML += row;
+      });
+
+      const average = (total / student.subjects.length).toFixed(1);
+      document.getElementById("totalMarks").textContent = total;
+      document.getElementById("avgMarks").textContent = average;
+
+      let status = "PASS";
+      if (average >= 75) status = "DIVISION I";
+      else if (average >= 65) status = "DIVISION II";
+      else if (average >= 50) status = "DIVISION III";
+      else if (average >= 35) status = "DIVISION IV";
+      else status = "DIVISION 0 (FAIL)";
+
+      document.getElementById("division").textContent = status;
+      resultCard.style.display = "block";
+    }
+
+    // Ruhusu kubonyeza Enter kwenye keyboard kutafuta
+    document.getElementById("examInput").addEventListener("keypress", function(event) {
+      if (event.key === "Enter") {
+        searchResult();
+      }
+    });
+  </script>
+
+</body>
+</html>
